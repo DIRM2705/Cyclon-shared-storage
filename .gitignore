@@ -13,20 +13,22 @@ venv
 #Variables de entorno
 .env
 
-#Latex files
-reporte/*.bbl
-reporte/*.bcf
-reporte/*.blg
-reporte/*.fdb_latexmk
-reporte/*.log
-reporte/*.out
-reporte/*.xml
-reporte/*.gz
-reporte/*fls
-reporte/*.aux
+#doc files
+docs/*.bbl
+docs/*.bcf
+docs/*.blg
+docs/*.fdb_latexmk
+docs/*.log
+docs/*.out
+docs/*.xml
+docs/*.gz
+docs/*fls
+docs/*.aux
+docs/reporte.tex
+docs/imgs/*.svg
+
 
 #keys
-
 nube-key
 nube-key.pub
 

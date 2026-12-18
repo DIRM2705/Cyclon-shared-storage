@@ -1,4 +1,6 @@
-# Distributed storage filesystem
+# Cyclon shared storage
+
+![cyclon-logo](docs/imgs/logo.webp)
 
 Sharing files is a common task in a wide variety of workplaces around the globe. Using a cloud service may seem enough, nonetheless, besides big costs, corporations must share the ownership of their data. Thus, a small platform based on an scalable infrastructure results a feasible alternative for solving this problem.
 
@@ -42,12 +44,12 @@ flowchart TB
 
 *Figure 1. Cloud storage architecture: components and communication protocols.*
 
-It is recommended to previously install `uv` as python project manager as this guide will rely on its commands for simplicity sake. 
-
+It is recommended to previously install `uv` as python project manager as this guide will rely on its commands for simplicity sake.
 
 ### General startup
 
 Clone this repository and create a virtual environment with:
+
 ```bash
 git clone git@github.com:DIRM2705/NubeSOII.git
 uv sync
@@ -85,37 +87,19 @@ mkdir /srv/sftp/usr1/.replication_tmp"
 chmod 770 main_user /srv/sftp/usr1/.replication_tmp
 ```
 
-After this configurations, the program is ready to run. Refer to the section 4.1 of the following [document](reporte/Proyecto%20Reporte.pdf) for further configurations done on `server.config`
-
-You may now run
-
-```bash
-python server.py
-```
-
-on the project path.
+After this configurations, the program is ready to run. Refer to the [How to use?](#how-to-use) section for further instructions.
 
 ### Middleware installation
 
 It is recommended to setup the middleware on the main server. Preferably, this server must have electricity redunancy and enough capacity to answer multiple queries at once. 
 
-This program does not need further configurations, if you had setted the virtual environment and the `.env` file, you are good to go with:
-
-```bash
-python middleware.py
-```
-
-Further configuration for `middleware.config` can be consulted on the section 4.1 of the following [document](reporte/Proyecto%20Reporte.pdf).
+This program does not need further configurations, if you had setted the virtual environment move to the [How to use?](#how-to-use) section.
 
 ### DNS installation
 
 It is recommended to setup the DNS in the same server where the middleware will run. Note that the DNS is the only non-redundant service in the whole infrastructure and this may represent a limitation.
 
-If the `.env` is setted and so is the virtual environment, you may run:
-
-```bash
-python dns.py
-```
+Continue to the [How to use?](#how-to-use) section.
 
 ### Client installation
 
@@ -128,6 +112,72 @@ python grafica2.py
 The client will be enabled by acceding to localhost in your favorite browser. Further configuration for `client.config` may be seen on the section 4.1 of the following [document](reporte/Proyecto%20Reporte.pdf).
 
 ## How to use?
+
+The usage of this system requires at least one server, however, three or more are recommended. It is important to note that a computer must have exclusively one server despite the program being able to run more that one at once. 
+
+### Setting up the infrastructure
+
+Decide which server will host the DNS, the middleware and computers for the storage servers. While the DNS, middleware and one storage server can be run in the same machine, more than two servers must not be in the same physical server.
+
+### Middleware config
+
+The configuration for the middleware is loaded from the `middleware.config` file.
+
+You may decide the maximum number of threads used for managing the file system by changing the value `fs_workers` as well as the threads used by the auth service by changing `auth_workers`. The config file has the following structure:
+
+```INI
+[Connections]
+fs_workers = 
+auth_workers =
+```
+
+#### Server config
+
+The configuration for the storage service is loaded from the `server.config` file, with the following structure:
+
+```INI
+[Filesystem]
+size = 
+blocks_path = /srv/sftp/usr1/upload
+```
+
+Where size is the size of shared storage in bytes. And blocks_path the directory where the files will be uploaded. It is discouraged to change the blocks_path as all automatic configurations are done to expose the path `/srv/sftp/usr1/upload`.
+
+The system splits files in 1 MB chunks, therefore, the size must be at least 1 MB. More information can be found on the [report document](docs/reporte.pdf)
+
+#### Deploy
+
+Run the DNS first, then you may run the servers and middleware service in the order you want with the following commands:
+
+```bash
+python dns.py
+python middleware.py
+python server.py
+```
+
+### Setting up the client
+
+You can choose the maximum number of threads by changing the `max_workers` value. Additionally, you may change the timeout for uploading/downloading files. This is discouraged though. The format for the `client.config` file must follow the following format:
+
+```INI
+[Connections]
+max_workers = 
+timeout = 
+```
+
+After configurating your client, run:
+
+```bash
+python client.py
+```
+
+### Uploading a file
+
+### Downloading a file
+
+### System design and implementation
+
+If you are willing to contribute in the developement, a detailed explanation on the system design and implementation can be seen on the [report document](docs/reporte.pdf). Make sure to consult it before doing a pull request.
 
 ## Credits
 
