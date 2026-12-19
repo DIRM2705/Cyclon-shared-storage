@@ -1,17 +1,31 @@
 [project]
-name = "proyecto-ii"
+name = "client"
 version = "0.1.0"
-description = "Add your description here"
+description = "Cliente gráfico Qt para NubeSOII"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.11"
 dependencies = [
     "configparser>=7.3.0",
     "cryptography>=50.0.2",
-    "customtkinter>=6.0.0",
     "grpcio>=1.85.3",
     "grpcio-tools>=1.85.3",
     "paramiko>=5.1.0",
     "python-dotenv>=1.2.4",
     "sortedcontainers>=2.4.0",
     "watchdog>=7.1.1",
+    "pyside6>=6.7.0",
 ]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+client = "client.main:main"
+
+[tool.setuptools]
+py-modules = ["shared"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["client*", "protos*"]

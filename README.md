@@ -91,7 +91,7 @@ After this configurations, the program is ready to run. Refer to the [How to use
 
 ### Middleware installation
 
-It is recommended to setup the middleware on the main server. Preferably, this server must have electricity redunancy and enough capacity to answer multiple queries at once. 
+It is recommended to setup the middleware on the main server. Preferably, this server must have electricity redunancy and enough capacity to answer multiple queries at once.
 
 This program does not need further configurations, if you had setted the virtual environment move to the [How to use?](#how-to-use) section.
 
@@ -106,14 +106,14 @@ Continue to the [How to use?](#how-to-use) section.
 Be sure ssh is enabled in your computer as sftp requires this service to stablish communications. Once you have done this, run
 
 ```bash
-python grafica2.py
+client
 ```
 
-The client will be enabled by acceding to localhost in your favorite browser. Further configuration for `client.config` may be seen on the section 4.1 of the following [document](reporte/Proyecto%20Reporte.pdf).
+This launches the Qt graphical client.
 
 ## How to use?
 
-The usage of this system requires at least one server, however, three or more are recommended. It is important to note that a computer must have exclusively one server despite the program being able to run more that one at once. 
+The usage of this system requires at least one server, however, three or more are recommended. It is important to note that a computer must have exclusively one server despite the program being able to run more that one at once.
 
 ### Setting up the infrastructure
 
@@ -165,15 +165,25 @@ max_workers =
 timeout = 
 ```
 
+Additionally, you can change the configurations when connecting as seen in the following figure:
+
+![gui-config](docs/imgs/Config.png)
+
 After configurating your client, run:
 
 ```bash
-python client.py
+client
 ```
 
-### Uploading a file
+(Or `uv run client`)
 
-### Downloading a file
+### Performing operations
+
+The main operations are on the upper part of the gui.
+
+![client-operations](docs/imgs/Operations.png)
+
+Pressing the upload and download buttons (green and blue respectively) to select a file to upload/download. Moreover, the delete button (red) removes the file and their replicas from all servers
 
 ### System design and implementation
 
