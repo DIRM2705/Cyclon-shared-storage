@@ -1,6 +1,6 @@
 # Cyclon shared storage
 
-![cyclon-logo](docs/imgs/logo.webp)
+![cyclon-logo](docs/imgs/Cyclon%20File.png)
 
 Sharing files is a common task in a wide variety of workplaces around the globe. Using a cloud service may seem enough, nonetheless, besides big costs, corporations must share the ownership of their data. Thus, a small platform based on an scalable infrastructure results a feasible alternative for solving this problem.
 
